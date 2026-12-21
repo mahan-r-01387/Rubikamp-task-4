@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>راه‌یاب | تحلیل مسیرهای گراف</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="brand"><div class="logo">R</div><div><h1>راه‌یاب</h1><p>سامانه تحلیل مسیر در گراف جهت‌دار</p></div></div><div class="pill">۲۰ نقطه · ۳۱ جاده</div></header>
+<main>
+<section class="intro"><div><h2>یک مسیر بهتر پیدا کن.</h2><p>مبدأ و مقصد را از روی نقشه انتخاب کن؛ مسیرهای جایگزین و سریع‌ترین مسیر را مقایسه کن.</p></div><div class="stats"><div class="stat"><b>۲۰</b> نقطه</div><div class="stat"><b>۳۱</b> جاده جهت‌دار</div><div class="stat"><b>Dijkstra + Yen</b> الگوریتم‌ها</div></div></section>
+<div class="layout">
+<section class="panel map-panel"><div class="panel-head"><h3>نقشه شبکه جاده‌ها</h3><span class="muted">برای انتخاب، روی دو نقطه کلیک کن</span></div><div class="map-wrap"><svg id="map" viewBox="0 0 960 600" role="img" aria-label="نقشه گراف با ۲۰ نقطه و ۳۱ جاده">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#71839e"/></marker><marker id="routeArrow" markerWidth="5" markerHeight="5" refX="4.5" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5" fill="none" stroke="context-stroke" stroke-width="1"/></marker></defs><g id="roads"></g><g id="routeLayer"></g><g id="nodes"></g></svg></div>
+<div class="legend"><span class="green"><i class="dot" style="background:#22c55e"></i> مسیر سبز · سریع‌ترین</span><span class="blue"><i class="dot" style="background:#3b82f6"></i> مسیر آبی · جایگزین ۱</span><span class="orange"><i class="dot" style="background:#f59e0b"></i> مسیر نارنجی · جایگزین ۲</span><span class="purple"><i class="dot" style="background:#a855f7"></i> مسیر بنفش · جایگزین ۳</span></div>
+<p class="note">اعداد فاصله صرفاً تخمینی‌اند؛ داده اولیه طول واقعی جاده‌ها را مشخص نمی‌کند.</p></section>
+<aside class="panel"><div class="panel-head"><h3>تنظیمات مسیریابی</h3><span class="muted" id="status">منتظر انتخاب</span></div><div class="controls">
+<div class="selection"><div class="selectbox"><small>مبدأ</small><strong id="startLabel">انتخاب نشده</strong></div><div class="selectbox"><small>مقصد</small><strong id="endLabel">انتخاب نشده</strong></div></div>
+<div class="actions"><button class="btn primary" id="findBtn">پیدا کردن مسیرها</button><button class="btn" id="clearBtn">پاک کردن</button></div>
+<label class="check"><input type="checkbox" id="onlyShortest"> فقط سریع‌ترین مسیر را نمایش بده</label>
+<label class="check"><input type="checkbox" id="showRoadLabels" checked> نمایش عدد جاده‌ها روی نقشه</label>
+<div><label class="muted" for="kSelect">تعداد مسیرهای جایگزین</label><select id="kSelect" class="btn" style="display:block;width:100%;margin-top:6px"><option value="1">۱ مسیر</option><option value="2">۲ مسیر</option><option value="3" selected>۳ مسیر</option></select></div>
+</div><div class="panel-head"><h3>نتایج مسیرها</h3><span class="muted" id="resultCount">۰ مسیر</span></div><div class="results" id="results"><div class="empty">ابتدا مبدأ و مقصد را از روی نقشه انتخاب کن.</div></div></aside>
+</div><div class="footer">راه‌یاب · پروژه آموزشی الگوریتم‌های گراف · نقشه شماتیک است و نقشه جغرافیایی واقعی نیست.</div>
+</main>
+<script src="script.js"></script></body></html>
